@@ -33,6 +33,7 @@ Replies from the AI are checked before they reach the brief (schema check and qu
 A person reviews every item before the brief is copied.
 Masking covers only emails and phone numbers. Remove other sensitive details.
 Hindi accuracy is still being measured.
+
 Tech stack
 Team: Binary Belles
 
