@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#faf8ed">
+  <meta name="description" content="BriefReady turns vague client requests into clear project briefs.">
+  <title>BriefReady — Vague Requests. Clear Briefs.</title>
+
+  <link rel="icon" href="briefready.svg">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+</head>
+
+<body>
+
+  <div class="site-shell">
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+      <a href="#home" class="brand">
+        <img src="briefready.svg" alt="BriefReady" class="brand-logo">
+        <span>Brief<span class="brand-purple">Ready.</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#workspace">Workspace</a>
+      </nav>
+
+      <a href="#workspace" class="button button-yellow">Try the demo ↗</a>
+    </header>
+
+    <main>
+
+      <!-- HERO -->
+      <section class="hero section" id="home">
+
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            THE FREELANCER'S BRIEF TOOL
+          </div>
+
+          <h1>
+            Vague Requests.
+            <span class="serif-purple">Clear Briefs.</span>
+          </h1>
+
+          <p class="hero-description">
+            Turn messy client messages into clear project briefs.
+            Ask better questions, agree on scope, and get to the
+            good part: the work.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#workspace" class="button button-yellow button-large">
+              Start creating →
+            </a>
+
+            <button id="loadDemo" class="button button-outline button-large" type="button">
+              ✧ Try demo project
+            </button>
+          </div>
+
+          <p class="hero-note">♙ No sign-up. Just a clearer starting point.</p>
+        </div>
+
+        <div class="hero-art">
+          <div class="orbit-circle">
+
+            <div class="orbit-line orbit-line-one"></div>
+            <div class="orbit-line orbit-line-two"></div>
+
+            <img src="bee.svg" alt="" class="hero-bee bee-one">
+            <img src="bee.svg" alt="" class="hero-bee bee-two">
+
+            <div class="sparkle sparkle-one">✦</div>
+            <div class="sparkle sparkle-two">✧</div>
+            <div class="sparkle sparkle-three">✦</div>
+
+            <article class="floating-card client-card">
+              <div class="floating-card-head">
+                <span>💬</span> THE CLIENT SAID <small>01</small>
+              </div>
+              <h3>
+                "We need a <mark>cool</mark> online shop.
+                Can we launch it <mark>ASAP?</mark>"
+              </h3>
+              <small class="muted">Just now · Client message</small>
+            </article>
+
+            <article class="floating-card brief-card">
+              <div class="floating-card-head">
+                <span>▤</span> BRIEF READY <small>02</small>
+              </div>
+              <div class="brief-point"><span>✓</span> Online store</div>
+              <div class="brief-point"><span>✓</span> Product catalog</div>
+              <div class="brief-point"><span>?</span> Launch date to confirm</div>
+            </article>
+
+            <div class="less-guessing">✧ LESS GUESSING</div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- WORKSPACE -->
+      <section class="workspace-section section" id="workspace">
+
+        <div class="section-heading">
+          <div class="eyebrow">01 / YOUR WORKSPACE</div>
+          <h2>Let's break it <span class="serif-purple">down.</span></h2>
+          <p>From first message to confirmed scope, all in one place.</p>
+        </div>
+
+        <div class="workspace" id="workspaceApp">
+
+          <div class="workspace-header">
+            <div class="workspace-brand">
+              <span>✧</span>
+              <strong id="projectLabel">Soft Orbit</strong>
+              <span class="demo-pill" id="demoPill">DEMO</span>
+            </div>
+
+            <div class="workspace-header-actions">
+              <a href="#workspace">Live workspace</a>
+              <button id="resetProject" class="text-button" type="button">
+                Reset demo
+              </button>
+            </div>
+          </div>
+
+          <!-- TABS -->
+          <div class="tabs">
+            <button class="tab active" data-tab="request" type="button"><span>1</span> Request</button>
+            <button class="tab" data-tab="questions" type="button"><span>2</span> Questions</button>
+            <button class="tab" data-tab="brief" type="button"><span>3</span> Brief</button>
+            <button class="tab" data-tab="plan" type="button"><span>4</span> Plan</button>
+            <button class="tab" data-tab="scope" type="button"><span>5</span> Scope check</button>
+          </div>
+
+          <div class="workspace-content">
+
+            <div class="notice" id="workspaceNotice">
+              Demo project: Soft Orbit is fictional. Sample content is separate from your live project.
+            </div>
+
+            <!-- TAB 1: REQUEST -->
+            <section class="tab-panel active" id="panel-request">
+
+              <h2>Client request</h2>
+              <p class="panel-description">
+                Paste the original message to separate what's clear from what needs a conversation.
+              </p>
+
+              <div class="two-column">
+
+                <div class="panel-card">
+                  <h3>☏ Original message</h3>
+
+                  <label for="projectTitle">Project name</label>
+                  <input id="projectTitle" class="field" placeholder="Enter project name">
+
+                  <label for="clientMessage">Client's original message</label>
+                  <textarea id="clientMessage" class="field message-input" maxlength="6000" placeholder="Paste your client's message here..."></textarea>
+
+                  <label for="language">Output language</label>
+                  <select id="language" class="field">
+                    <option value="English">English</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Marathi">Marathi</option>
+                    <option value="Spanish">Spanish</option>
+                  </select>
+
+                  <div class="button-row">
+                    <button id="analyzeBtn" class="button button-yellow" type="button">✧ Analyse request</button>
+                    <button id="tryDemoTop" class="button button-outline" type="button">Load demo</button>
+                  </div>
+                </div>
+
+                <div class="panel-card breakdown-card">
+                  <h3>✧ The breakdown</h3>
+                  <p id="summaryText" class="muted">
+                    Your project summary will appear here.
+                  </p>
+                  <div id="breakdownList">
+                    <p class="muted">Analyse a client request to see extracted requirements.</p>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="bottom-navigation">
+                <span class="muted">Step 1 of 5 · Request</span>
+                <button id="goQuestions" class="button button-yellow" type="button">Continue to questions →</button>
+              </div>
+            </section>
+
+            <!-- TAB 2: QUESTIONS -->
+            <section class="tab-panel" id="panel-questions">
+
+              <h2>Client questions</h2>
+              <p class="panel-description">
+                Start with the highest-impact questions. Share one link instead of another long email.
+              </p>
+
+              <div class="two-column">
+
+                <div class="panel-card">
+                  <h3>✧ Ranked questions</h3>
+
+                  <div id="questionList">
+                    <p class="muted">Questions will appear after analysis.</p>
+                  </div>
+
+                  <div class="add-question-area">
+                    <label for="newQuestion">Add your own question</label>
+                    <input id="newQuestion" type="text" class="field" placeholder="Write a clarification question...">
+                    <button id="addQuestion" class="button button-outline" type="button">+ Add question</button>
+                  </div>
+                </div>
+
+                <div class="side-column">
+
+                  <div class="panel-card purple-card">
+                    <h3>↗ Share a questionnaire</h3>
+                    <p class="muted">
+                      Anyone with the link can submit once, without an account.
+                    </p>
+
+                    <div class="share-url" id="shareUrl">
+                      Your questionnaire link will appear here.
+                    </div>
+
+                    <div class="button-row">
+                      <button id="createShare" class="button button-yellow" type="button">Create share link</button>
+                      <button id="copyShare" class="button button-outline" type="button" disabled>Copy link</button>
+                    </div>
+
+                    <p class="status-text" id="shareStatus"></p>
+                  </div>
+
+                  <div class="panel-card">
+                    <h3>✓ Client answers</h3>
+                    <span class="demo-pill">LIVE ANSWERS</span>
+
+                    <div id="clientAnswers">
+                      <p class="muted">Client answers will appear here.</p>
+                    </div>
+
+                    <button id="refreshAnswers" class="button button-outline" type="button">↻ Refresh answers</button>
+                  </div>
+
+                </div>
+              </div>
+
+              <div class="bottom-navigation">
+                <span class="muted">Step 2 of 5 · Questions</span>
+                <button id="goBrief" class="button button-yellow" type="button">Create project brief →</button>
+              </div>
+            </section>
+
+            <!-- TAB 3: BRIEF -->
+            <section class="tab-panel" id="panel-brief">
+
+              <h2>Your project brief</h2>
+              <p class="panel-description">
+                Turn the client conversation into a clear project agreement draft.
+              </p>
+
+              <div class="panel-card">
+
+                <label for="briefTitle">Project title</label>
+                <input id="briefTitle" class="field" placeholder="Project title">
+
+                <label for="briefDescription">Project overview</label>
+                <textarea id="briefDescription" class="field" rows="5" placeholder="Describe the project..."></textarea>
+
+                <label for="deliverables">Project deliverables — one per line</label>
+                <textarea id="deliverables" class="field" rows="7" placeholder="Enter each deliverable on a separate line..."></textarea>
+
+                <div id="briefUnknowns"></div>
+
+                <div class="review-check">
+                  <input type="checkbox" id="humanReviewed">
+                  <label for="humanReviewed">I have reviewed the brief and checked the project requirements.</label>
+                </div>
+
+                <button id="confirmBrief" class="button button-yellow" type="button">✓ Confirm brief</button>
+                <p id="confirmStatus" class="status-text">A human review is required before confirming.</p>
+              </div>
+
+              <div class="agreement-card">
+                <h3>Agreement preview</h3>
+                <span class="demo-pill" id="agreementStatus">Not confirmed</span>
+                <div id="agreementPreview">Confirm the brief to see the agreement preview.</div>
+              </div>
+
+            </section>
+
+            <!-- TAB 4: PLAN -->
+            <section class="tab-panel" id="panel-plan">
+
+              <h2>Project plan</h2>
+              <p class="panel-description">
+                Turn your brief into milestones, timings and project boundaries.
+              </p>
+
+              <div class="two-column">
+
+                <div class="panel-card">
+                  <div class="card-heading-row">
+                    <h3>▦ Project milestones</h3>
+                    <span class="demo-pill">PLAN</span>
+                  </div>
+
+                  <div id="milestones"></div>
+                  <button id="addMilestone" class="button button-outline" type="button">+ Add milestone</button>
+                </div>
+
+                <div class="panel-card yellow-card">
+                  <h3>♙ Project guardrails</h3>
+
+                  <label for="excluded">Not included · one per line</label>
+                  <textarea id="excluded" class="field" rows="6" placeholder="Enter excluded services..."></textarea>
+
+                  <label for="boundaries">Project boundaries · one per line</label>
+                  <textarea id="boundaries" class="field" rows="6" placeholder="Enter project boundaries..."></textarea>
+
+                  <button id="confirmPlan" class="button button-yellow" type="button">✓ Confirm plan</button>
+                  <p id="planStatus" class="status-text"></p>
+
+                  <button id="goScope" class="button button-outline" type="button">→ Go to scope check</button>
+                </div>
+
+              </div>
+            </section>
+
+            <!-- TAB 5: SCOPE CHECK -->
+            <section class="tab-panel" id="panel-scope">
+
+              <h2>Scope creep check</h2>
+              <p class="panel-description">
+                Compare a new client message against the confirmed agreement, not just matching words.
+              </p>
+
+              <div class="two-column">
+
+                <div class="panel-card purple-card">
+                  <h3>▤ Original agreement</h3>
+                  <span class="demo-pill" id="scopeAgreementStatus">Not confirmed</span>
+                  <div id="scopeAgreementPreview">
+                    Confirm your brief and plan first.
+                  </div>
+                </div>
+
+                <div class="panel-card">
+                  <h3>☏ New client message</h3>
+
+                  <textarea id="newMessage" class="field" maxlength="6000" rows="7" placeholder="Paste the new client message here..."></textarea>
+
+                  <p class="muted">Compare a change before agreeing to it.</p>
+
+                  <div class="button-row">
+                    <button id="compareBtn" class="button button-yellow" type="button">⌕ Compare scope</button>
+                    <button id="sampleChange" class="button button-outline" type="button">↻ Use sample message</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="scope-result" id="scopeResult">
+                Your comparison result will appear here.
+              </div>
+
+            </section>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="how-section section" id="how-it-works">
+
+        <div class="eyebrow">02 / HOW IT WORKS</div>
+
+        <h2>
+          From "huh?" to
+          <span class="serif-purple">"got it."</span>
+        </h2>
+
+        <div class="steps-grid">
+
+          <article class="step-card step-purple">
+            <span class="step-number">01 / INTAKE</span>
+            <div class="step-icon">▤</div>
+            <h3>Paste the messy bit.</h3>
+            <p>See what your client actually asked for, what's vague, and what's missing.</p>
+          </article>
+
+          <article class="step-card step-yellow">
+            <span class="step-number">02 / CLARITY</span>
+            <div class="step-icon">↗</div>
+            <h3>Send better questions.</h3>
+            <p>Share a link. Client replies come straight back to the right project.</p>
+          </article>
+
+          <article class="step-card step-pink">
+            <span class="step-number">03 / AGREEMENT</span>
+            <div class="step-icon">☏</div>
+            <h3>Make scope stick.</h3>
+            <p>Confirm the brief, plan the milestones, and spot new work before it sneaks in.</p>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+      <a href="#home" class="brand">
+        <img src="briefready.svg" alt="" class="brand-logo">
+        <span>Brief<span class="brand-purple">Ready.</span></span>
+      </a>
+
+      <p>Made for freelancers who ask good questions.</p>
+      <a href="#home">Back to top ↑</a>
+
+    </footer>
+
+  </div>
+
+  <!-- PUBLIC QUESTIONNAIRE -->
+  <section id="questionnairePage" class="questionnaire-page hidden">
+
+    <div class="questionnaire-container">
+
+      <a href="index.html" class="brand">
+        <img src="briefready.svg" alt="" class="brand-logo">
+        <span>Brief<span class="brand-purple">Ready.</span></span>
+      </a>
+
+      <div class="questionnaire-card">
+
+        <div class="eyebrow">CLIENT QUESTIONNAIRE</div>
+
+        <h1>
+          Let's get the
+          <span class="serif-purple">details right.</span>
+        </h1>
+
+        <p class="panel-description">
+          Your answers will help clarify the project before work begins.
+        </p>
+
+        <form id="questionnaireForm">
+
+          <label for="clientName">Your name</label>
+          <input type="text" id="clientName" class="field" maxlength="100" required placeholder="Enter your name">
+
+          <div id="publicQuestions"></div>
+
+          <button type="submit" class="button button-yellow button-large">
+            Submit answers →
+          </button>
+
+        </form>
+
+        <p id="questionnaireStatus" class="status-text"></p>
+      </div>
+
+      <p class="muted">Powered by BriefReady.</p>
+    </div>
+  </section>
+
+  <!-- MAIN JAVASCRIPT -->
+  <script src="app.js" defer></script>
+
+</body>
+</html>
